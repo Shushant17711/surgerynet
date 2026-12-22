@@ -4,6 +4,21 @@ Written from direct experience building this repo, not a checklist filled in
 after the fact. If something here contradicts a claim elsewhere in the repo,
 this file is the one to trust.
 
+## The hybrid and the matching graph (E10, December 2026)
+
+- **"Beats MWPM" means plain MWPM.** Against correlated MWPM, the hybrid wins on timelike errors
+  only (0.94x to 0.97x over three seeds) and ties on spacelike ones.
+- **The hybrid is not a replacement for matching.** It runs two matching decoders and then a
+  network, so it is slower than either. Its latency was not measured.
+- **One size and one noise level.** The hybrid was tested only at k = 1 and p = 0.002, with two or
+  three seeds. Nothing is known about how it scales.
+- **Earlier comparisons used the weaker baseline.** Every table from E2 to E9 compares with plain
+  MWPM. Against correlated MWPM, the original GNN's 1.08x and 1.09x become about 1.31x and 1.19x.
+- **The standalone matching-graph GNN is not a result yet.** Seeds disagree on timelike errors, it is
+  worse than the original GNN on spacelike ones (0.0546 against 0.0530), and at k = 2, p = 0.002 a
+  short run stayed at chance.
+- The draft in `paper/` has not been updated with any of this.
+
 ## Circuit construction
 
 - **The hand-rolled Stim circuit (`circuits/lattice_surgery.py`) does not work
