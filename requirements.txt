@@ -1,8 +1,8 @@
 stim
-pymatching
+pymatching>=2.3  # correlated matching
 sinter
 numpy
 scipy
-torch
+torch<2.16  # torch 2.16 removed torch.jit.script, which torch_geometric 2.8.1 calls on import
 torch_geometric
 wandb
